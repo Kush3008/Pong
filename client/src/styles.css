@@ -1,0 +1,35 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, sans-serif;
+  --bg: #060816;
+  --panel: rgba(16, 23, 48, 0.86);
+  --primary: #49f6ff;
+  --secondary: #ff4fd8;
+}
+* { box-sizing: border-box; }
+html, body, #app { margin: 0; width: 100%; height: 100%; background: radial-gradient(circle at center, #0d1740 0%, var(--bg) 64%); color: #eff4ff; }
+#app { position: relative; overflow: hidden; }
+canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+.ui-layer { position: absolute; inset: 0; pointer-events: none; }
+.panel, .hud, .touch-controls, .card-screen { pointer-events: auto; }
+.panel { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--panel); border: 1px solid rgba(73, 246, 255, .35); border-radius: 16px; padding: 20px; min-width: min(520px, 92vw); box-shadow: 0 0 30px rgba(73,246,255,0.14); }
+.menu-buttons { display: grid; gap: 10px; margin-top: 14px; }
+button, select, input { border-radius: 10px; border: 1px solid rgba(255,255,255,.3); background: rgba(12,16,32,.9); color: #fff; padding: 10px 12px; }
+button { cursor: pointer; }
+button:hover { border-color: var(--primary); }
+.hud { position: absolute; inset: 12px; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
+.score { font-size: clamp(30px, 4vw, 56px); font-weight: 700; text-shadow: 0 0 10px rgba(73,246,255,0.45); }
+.hud-actions { display: flex; gap: 8px; pointer-events: auto; }
+.touch-controls { position: absolute; inset: auto 0 14px 0; display: flex; justify-content: space-between; padding: 0 10px; gap: 8px; }
+.touch-group { display: flex; gap: 8px; }
+.touch-btn { width: 74px; height: 74px; border-radius: 50%; font-size: 22px; opacity: 0.85; }
+.card-screen { position: absolute; inset: 0; background: rgba(2,8,24,0.84); display: flex; align-items: center; justify-content: center; }
+.card-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); width: min(820px, 94vw); }
+.card { border: 1px solid rgba(255,255,255,.25); border-radius: 12px; padding: 12px; background: rgba(9,14,30,.95); text-align: left; }
+.card.common { box-shadow: 0 0 12px rgba(90,160,255,.2); }
+.card.rare { box-shadow: 0 0 12px rgba(157,90,255,.25); }
+.card.epic { box-shadow: 0 0 14px rgba(255,80,190,.35); }
+.settings-row { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
+@media (max-width: 760px) {
+  .panel { min-width: 94vw; padding: 14px; }
+}
